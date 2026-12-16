@@ -2,58 +2,487 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMA Diary — EWS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EMA-дневник — Workplace Pulse</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: -apple-system, sans-serif; background:#f4efe6; color:#2f463a; margin:0; padding:20px; }
-  .card { background:#fff; border-radius:16px; padding:20px; max-width:420px; margin:0 auto; box-shadow:0 4px 12px rgba(0,0,0,.08); }
-  h1 { font-size:20px; margin-top:0; color:#2f463a; }
-  label { display:block; margin:14px 0 6px; font-weight:600; font-size:14px; }
-  input[type=text], input[type=number], select { width:100%; padding:10px; border:1px solid #cbb7b0; border-radius:10px; font-size:16px; box-sizing:border-box; }
-  input[type=range] { width:100%; }
-  button { width:100%; margin-top:20px; padding:14 fontpx; background:#2f463-weighta; color:#fff; border:none; border-radius:12px; font-size:16px; font-weight:600; }
-  .val { font-weight:700; color:#b25c43; }
-  .ok { margin-top:14px; color:#2f463a;:600; text-align:center; display:none; }
+  :root {
+    --bg-black: #0B0B0A;
+    --bg-charcoal: #141311;
+    --card-bg: rgba(22, 21, 19, 0.78);
+    --beige-light: #F3EAE0;
+    --beige: #D8C3A5;
+    --beige-gold: #E2C799;
+    --beige-muted: #9C8F7E;
+    --beige-dark: #6E5F4E;
+    --border: rgba(216, 195, 165, 0.18);
+    --border-active: rgba(226, 199, 153, 0.65);
+    --gradient-accent: linear-gradient(135deg, #F0DFC3 0%, #C9AD83 55%, #9A7F59 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-black);
+    color: var(--beige-light);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(216, 195, 165, 0.14), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(180, 145, 95, 0.16), transparent 48%),
+      linear-gradient(160deg, #090908 0%, #151310 52%, #0D0C0B 100%);
+    background-attachment: fixed;
+    padding: calc(22px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--beige);
+    background: rgba(216, 195, 165, 0.08);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--beige-gold);
+    box-shadow: 0 0 10px var(--beige-gold);
+  }
+
+  .header {
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 1.02;
+    margin: 0 0 8px 0;
+    color: var(--beige-light);
+    letter-spacing: -0.01em;
+  }
+
+  h1 span {
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--beige-gold);
+    font-size: 36px;
+    margin-top: 2px;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--beige-muted);
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 22px 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field:last-of-type {
+    margin-bottom: 18px;
+  }
+
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  label {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--beige);
+  }
+
+  .value-pill {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--beige-gold);
+    line-height: 1;
+  }
+
+  .value-pill small {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--beige-muted);
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 15px 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--beige-light);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  input[type="text"]::placeholder {
+    color: var(--beige-dark);
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--border-active);
+    background: rgba(216, 195, 165, 0.07);
+  }
+
+  /* Кастомный ползунок */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--beige-gold) 0%,
+      var(--beige) var(--fill, 50%),
+      rgba(255, 255, 255, 0.09) var(--fill, 50%),
+      rgba(255, 255, 255, 0.09) 100%
+    );
+    outline: none;
+    margin: 6px 0 0;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    border: 3px solid #12110F;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.15);
+    cursor: pointer;
+  }
+
+  /* Сегментированные кнопки */
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--beige-muted);
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .seg-btn.active {
+    background: var(--gradient-accent);
+    color: #141210;
+    box-shadow: 0 4px 14px rgba(216, 195, 165, 0.25);
+  }
+
+  .follow-up {
+    margin-top: 12px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease, opacity 0.25s ease;
+  }
+
+  .follow-up.open {
+    max-height: 140px;
+    opacity: 1;
+  }
+
+  .follow-up .segmented {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .follow-up .seg-btn {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+
+  /* Кнопка сохранения */
+  .save-btn {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    border: none;
+    padding: 17px 20px;
+    border-radius: 18px;
+    background: var(--gradient-accent);
+    color: #12100E;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(201, 173, 131, 0.24);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  .save-btn:active {
+    transform: scale(0.98);
+  }
+
+  .status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(216, 195, 165, 0.09);
+    border: 1px solid var(--border-active);
+    color: var(--beige-light);
+    font-size: 13px;
+    line-height: 1.4;
+    display: none;
+  }
+
+  .status.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--beige-muted);
+    padding: 0 4px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>Workplace Pulse: EMA-дневник</h1>
+<div class="shell">
+  <div class="eyebrow">Workplace Pulse · Pilot</div>
 
-  <label>Ваш ID (например, BEL-01)</label>
-  <input type="text" id="pid" placeholder="BEL-01">
+  <div class="header">
+    <h1>EMA<span>дневник</span></h1>
+    <p class="subtitle">Ежедневная оценка состояния в моменте. 40 секунд вечером — и вклад в систему раннего предупреждения выгорания.</p>
+  </div>
 
-  <label>Усталость сегодня: <span class="val" id="fVal">5</span>/10</label>
-  <input type="range" id="fatigue" min="1" max="10" value="5" oninput="fVal.textContent=this.value">
+  <div class="card">
+    <div class="field">
+      <div class="label-row">
+        <label for="pid">Ваш ID участника</label>
+      </div>
+      <input type="text" id="pid" placeholder="BEL-01 или MER-07" autocomplete="off">
+    </div>
 
-  <label>Продуктивность: <span class="val" id="pVal">5</span>/10</label>
-  <input type="range" id="productivity" min="1" max="10" value="5" oninput="pVal.textContent=this.value">
+    <div class="field">
+      <div class="label-row">
+        <label for="fatigue">Усталость за день</label>
+        <div class="value-pill"><span id="fatigueVal">5</span><small>/10</small></div>
+      </div>
+      <input type="range" id="fatigue" min="1" max="10" value="5">
+    </div>
 
-  <label>Было ли напряжение в общении с руководством/коллегами?</label>
-  <select id="trigger">
-    <option value="no">Нет</option>
-    <option value="yes">Да</option>
-    <option value="unsure">Затрудняюсь ответить</option>
-  </select>
+    <div class="field">
+      <div class="label-row">
+        <label for="productivity">Продуктивность</label>
+        <div class="value-pill"><span id="prodVal">5</span><small>/10</small></div>
+      </div>
+      <input type="range" id="productivity" min="1" max="10" value="5">
+    </div>
 
-  <button onclick="save()">Сохранить за сегодня</button>
-  <div class="ok" id="ok">Сохранено локально ✅</div>
+    <div class="field">
+      <div class="label-row">
+        <label>Напряжение в общении?</label>
+      </div>
+      <div class="segmented" id="triggerGroup">
+        <button type="button" class="seg-btn active" data-value="no">Нет</button>
+        <button type="button" class="seg-btn" data-value="yes">Да</button>
+        <button type="button" class="seg-btn" data-value="unsure">Не уверен</button>
+      </div>
+
+      <div class="follow-up" id="followUp">
+        <div class="label-row" style="margin-top: 10px; margin-bottom: 6px;">
+          <label style="font-size: 11px;">С кем было взаимодействие?</label>
+        </div>
+        <div class="segmented" id="whoGroup">
+          <button type="button" class="seg-btn" data-value="boss">Руководитель</button>
+          <button type="button" class="seg-btn" data-value="colleagues">Коллеги</button>
+          <button type="button" class="seg-btn active" data-value="both">Оба</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveEntry()">Сохранить запись за сегодня</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="footer">
+    <span id="counter">Записей сохранено: 0</span>
+    <span>Локальный прототип</span>
+  </div>
 </div>
 
 <script>
-function save(){
-  const entry = {
-    id: document.getElementById('pid').value.trim(),
-    date: new Date().toISOString().slice(0,10),
-    fatigue: +document.getElementById('fatigue').value,
-    productivity: +document.getElementById('productivity').value,
-    trigger: document.getElementById('trigger').value
-  };
-  const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
-  all.push(entry);
-  localStorage.setItem('ema_entries', JSON.stringify(all));
-  document.getElementById('ok').style.display = 'block';
-}
+  // Telegram Mini App init (если открыто из Telegram)
+  if (window.Telegram && Telegram.WebApp) {
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+  }
+
+  function haptic(type = 'light') {
+    if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) {
+      Telegram.WebApp.HapticFeedback.impactOccurred(type);
+    }
+  }
+
+  // Обновление ползунков
+  const fatigue = document.getElementById('fatigue');
+  const productivity = document.getElementById('productivity');
+  const fatigueVal = document.getElementById('fatigueVal');
+  const prodVal = document.getElementById('prodVal');
+
+  function updateSlider(el, out) {
+    const min = +el.min, max = +el.max, val = +el.value;
+    const pct = ((val - min) / (max - min)) * 100;
+    el.style.setProperty('--fill', pct + '%');
+    out.textContent = val;
+  }
+
+  fatigue.addEventListener('input', () => updateSlider(fatigue, fatigueVal));
+  productivity.addEventListener('input', () => updateSlider(productivity, prodVal));
+
+  updateSlider(fatigue, fatigueVal);
+  updateSlider(productivity, prodVal);
+
+  // Сегментированные кнопки
+  let triggerValue = 'no';
+  let whoValue = 'both';
+
+  document.querySelectorAll('#triggerGroup .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#triggerGroup .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      triggerValue = btn.dataset.value;
+      document.getElementById('followUp').classList.toggle('open', triggerValue === 'yes');
+      haptic('light');
+    });
+  });
+
+  document.querySelectorAll('#whoGroup .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#whoGroup .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      whoValue = btn.dataset.value;
+      haptic('light');
+    });
+  });
+
+  function updateCounter() {
+    const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
+    document.getElementById('counter').textContent = 'Записей сохранено: ' + all.length;
+  }
+
+  function saveEntry() {
+    const pid = document.getElementById('pid').value.trim().toUpperCase();
+    const status = document.getElementById('status');
+
+    if (!pid) {
+      status.textContent = 'Пожалуйста, укажите ваш ID участника (например, BEL-01).';
+      status.classList.add('show');
+      haptic('rigid');
+      return;
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
+
+    const entry = {
+      id: pid,
+      date: today,
+      fatigue: +fatigue.value,
+      productivity: +productivity.value,
+      trigger: triggerValue,
+      trigger_with: triggerValue === 'yes' ? whoValue : null,
+      submitted_at: new Date().toISOString()
+    };
+
+    // Обновляем сегодняшнюю запись, если уже есть, иначе добавляем
+    const idx = all.findIndex(e => e.id === pid && e.date === today);
+    if (idx >= 0) {
+      all[idx] = entry;
+      status.textContent = `Запись за ${today} обновлена: усталость ${entry.fatigue}/10, продуктивность ${entry.productivity}/10.`;
+    } else {
+      all.push(entry);
+      status.textContent = `Сохранено за ${today}: усталость ${entry.fatigue}/10, продуктивность ${entry.productivity}/10.`;
+    }
+
+    localStorage.setItem('ema_entries', JSON.stringify(all));
+    status.classList.add('show');
+    updateCounter();
+    haptic('medium');
+  }
+
+  updateCounter();
 </script>
 </body>
 </html>
