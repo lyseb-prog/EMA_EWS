@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMA Diary — EWS</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background:#f4efe6; color:#2f463a; margin:0; padding:20px; }
+  .card { background:#fff; border-radius:16px; padding:20px; max-width:420px; margin:0 auto; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+  h1 { font-size:20px; margin-top:0; color:#2f463a; }
+  label { display:block; margin:14px 0 6px; font-weight:600; font-size:14px; }
+  input[type=text], input[type=number], select { width:100%; padding:10px; border:1px solid #cbb7b0; border-radius:10px; font-size:16px; box-sizing:border-box; }
+  input[type=range] { width:100%; }
+  button { width:100%; margin-top:20px; padding:14 fontpx; background:#2f463-weighta; color:#fff; border:none; border-radius:12px; font-size:16px; font-weight:600; }
+  .val { font-weight:700; color:#b25c43; }
+  .ok { margin-top:14px; color:#2f463a;:600; text-align:center; display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Workplace Pulse: EMA-дневник</h1>
+
+  <label>Ваш ID (например, BEL-01)</label>
+  <input type="text" id="pid" placeholder="BEL-01">
+
+  <label>Усталость сегодня: <span class="val" id="fVal">5</span>/10</label>
+  <input type="range" id="fatigue" min="1" max="10" value="5" oninput="fVal.textContent=this.value">
+
+  <label>Продуктивность: <span class="val" id="pVal">5</span>/10</label>
+  <input type="range" id="productivity" min="1" max="10" value="5" oninput="pVal.textContent=this.value">
+
+  <label>Было ли напряжение в общении с руководством/коллегами?</label>
+  <select id="trigger">
+    <option value="no">Нет</option>
+    <option value="yes">Да</option>
+    <option value="unsure">Затрудняюсь ответить</option>
+  </select>
+
+  <button onclick="save()">Сохранить за сегодня</button>
+  <div class="ok" id="ok">Сохранено локально ✅</div>
+</div>
+
+<script>
+function save(){
+  const entry = {
+    id: document.getElementById('pid').value.trim(),
+    date: new Date().toISOString().slice(0,10),
+    fatigue: +document.getElementById('fatigue').value,
+    productivity: +document.getElementById('productivity').value,
+    trigger: document.getElementById('trigger').value
+  };
+  const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
+  all.push(entry);
+  localStorage.setItem('ema_entries', JSON.stringify(all));
+  document.getElementById('ok').style.display = 'block';
+}
+</script>
+</body>
+</html>
