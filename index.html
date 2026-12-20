@@ -219,6 +219,9 @@
     border-radius: 16px;
     border: 1px solid var(--border);
   }
+  .segmented.two {
+  grid-template-columns: repeat(2, 1fr);
+}
 
   .seg-btn {
     border: none;
@@ -371,6 +374,15 @@
         </div>
       </div>
     </div>
+    <div class="field">
+  <div class="label-row">
+    <label>Есть ли желание общения вечером?</label>
+  </div>
+  <div class="segmented two" id="socialWishGroup">
+    <button type="button" class="seg-btn active" data-value="no">Нет</button>
+    <button type="button" class="seg-btn" data-value="yes">Да</button>
+  </div>
+</div>
 
     <button class="save-btn" onclick="saveEntry()">Сохранить запись за сегодня</button>
     <div class="status" id="status"></div>
@@ -417,6 +429,7 @@
   // Сегментированные кнопки
   let triggerValue = 'no';
   let whoValue = 'both';
+  let socialWishValue = 'no';
 
   document.querySelectorAll('#triggerGroup .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -436,6 +449,14 @@
       haptic('light');
     });
   });
+  document.querySelectorAll('#socialWishGroup .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#socialWishGroup .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    socialWishValue = btn.dataset.value;
+    haptic('light');
+  });
+});
 
   function updateCounter() {
     const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
@@ -462,7 +483,7 @@
       fatigue: +fatigue.value,
       productivity: +productivity.value,
       trigger: triggerValue,
-      trigger_with: triggerValue === 'yes' ? whoValue : null,
+      trigger_with: triggerValue === 'yes' ? whoValue : null,social_wish: socialWishValue === 'yes',
       submitted_at: new Date().toISOString()
     };
 
