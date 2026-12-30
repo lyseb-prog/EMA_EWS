@@ -22,7 +22,10 @@
     --gradient-accent: linear-gradient(135deg, #F0DFC3 0%, #C9AD83 55%, #9A7F59 100%);
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   html, body {
     margin: 0;
@@ -45,7 +48,10 @@
     justify-content: center;
   }
 
-  .shell { width: 100%; max-width: 430px; }
+  .shell {
+    width: 100%;
+    max-width: 430px;
+  }
 
   .eyebrow {
     display: inline-flex;
@@ -71,7 +77,9 @@
     box-shadow: 0 0 10px var(--beige-gold);
   }
 
-  .header { margin-bottom: 22px; }
+  .header {
+    margin-bottom: 22px;
+  }
 
   h1 {
     font-family: "Cormorant Garamond", Georgia, serif;
@@ -109,8 +117,13 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   }
 
-  .field { margin-bottom: 22px; }
-  .field:last-of-type { margin-bottom: 18px; }
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field:last-of-type {
+    margin-bottom: 18px;
+  }
 
   .label-row {
     display: flex;
@@ -142,7 +155,8 @@
     color: var(--beige-muted);
   }
 
-  input[type="text"], input[type="password"] {
+  input[type="text"],
+  input[type="password"] {
     width: 100%;
     padding: 15px 16px;
     background: rgba(255, 255, 255, 0.035);
@@ -155,11 +169,13 @@
     outline: none;
   }
 
-  input[type="text"]::placeholder, input[type="password"]::placeholder {
+  input[type="text"]::placeholder,
+  input[type="password"]::placeholder {
     color: var(--beige-dark);
   }
 
-  input[type="text"]:focus, input[type="password"]:focus {
+  input[type="text"]:focus,
+  input[type="password"]:focus {
     border-color: var(--border-active);
     background: rgba(216, 195, 165, 0.07);
   }
@@ -203,7 +219,9 @@
     border: 1px solid var(--border);
   }
 
-  .segmented.two { grid-template-columns: repeat(2, 1fr); }
+  .segmented.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   .seg-btn {
     border: none;
@@ -255,7 +273,14 @@
     cursor: pointer;
   }
 
-  .save-btn:active { transform: scale(0.98); }
+  .save-btn:active {
+    transform: scale(0.98);
+  }
+
+  .save-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 
   .status {
     margin-top: 14px;
@@ -268,7 +293,9 @@
     display: none;
   }
 
-  .status.show { display: block; }
+  .status.show {
+    display: block;
+  }
 
   .footer {
     margin-top: 18px;
@@ -307,7 +334,7 @@
         <div class="label-row">
           <label for="loginId">ID участника</label>
         </div>
-        <input type="text" id="loginId" placeholder="E-7K3M" autocomplete="off">
+        <input type="text" id="loginId" placeholder="E-XXXX" autocomplete="off" autocapitalize="characters">
       </div>
       <div class="field">
         <div class="label-row">
@@ -315,7 +342,7 @@
         </div>
         <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" autocomplete="off">
       </div>
-      <button class="save-btn" onclick="login()">Войти</button>
+      <button class="save-btn" id="loginBtn" onclick="login()">Войти</button>
       <div class="status" id="loginError"></div>
     </div>
   </div>
@@ -378,7 +405,7 @@
         </div>
       </div>
 
-      <button class="save-btn" onclick="saveEntry()">Сохранить запись за сегодня</button>
+      <button class="save-btn" id="saveBtn" onclick="saveEntry()">Сохранить запись за сегодня</button>
       <div class="status" id="status"></div>
     </div>
 
@@ -405,6 +432,14 @@
     }
   }
 
+  function getLocalDate() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
   const SUPABASE_URL = "https://vunvvkahhtxuaepvweon.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_r3DBVpOl51I7czLdIwUMHw_DBOKkn9L";
   const VERIFY_URL = SUPABASE_URL + "/functions/v1/verify";
@@ -414,6 +449,8 @@
 
   const loginScreen = document.getElementById("loginScreen");
   const emaScreen = document.getElementById("emaScreen");
+  const loginBtn = document.getElementById("loginBtn");
+  const saveBtn = document.getElementById("saveBtn");
 
   function showLogin() {
     loginScreen.style.display = "block";
@@ -432,11 +469,17 @@
     const pin = document.getElementById("loginPin").value.trim();
     const err = document.getElementById("loginError");
 
+    err.classList.remove("show");
+    err.textContent = "";
+
     if (!id || !pin) {
       err.textContent = "Введите ID и PIN.";
       err.classList.add("show");
       return;
     }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Проверка…";
 
     try {
       const res = await fetch(VERIFY_URL, {
@@ -448,11 +491,13 @@
         },
         body: JSON.stringify({ id: id, pin: pin })
       });
+
       const data = await res.json();
-      if (data.ok) {
+
+      if (data && data.ok) {
         currentId = id;
         localStorage.setItem("ema_current_id", id);
-        err.classList.remove("show");
+        localStorage.setItem("ema_current_pin", pin);
         haptic("medium");
         showEma();
       } else {
@@ -463,11 +508,15 @@
     } catch (e) {
       err.textContent = "Ошибка соединения. Попробуйте ещё раз.";
       err.classList.add("show");
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Войти";
     }
   }
 
   function logout() {
     localStorage.removeItem("ema_current_id");
+    localStorage.removeItem("ema_current_pin");
     currentId = null;
     document.getElementById("loginPin").value = "";
     document.getElementById("loginError").classList.remove("show");
@@ -541,7 +590,7 @@
     }
 
     const status = document.getElementById("status");
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getLocalDate();
 
     const entry = {
       id: currentId,
@@ -553,6 +602,10 @@
       social_wish: socialWishValue === "yes"
     };
 
+    status.classList.remove("show");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Сохранение…";
+
     try {
       const res = await fetch(SAVE_URL, {
         method: "POST",
@@ -563,11 +616,16 @@
         },
         body: JSON.stringify(entry)
       });
+
       if (!res.ok) throw new Error("save failed");
 
       const all = JSON.parse(localStorage.getItem("ema_entries") || "[]");
       const idx = all.findIndex(e => e.id === currentId && e.date === today);
-      if (idx >= 0) all[idx] = entry; else all.push(entry);
+      if (idx >= 0) {
+        all[idx] = entry;
+      } else {
+        all.push(entry);
+      }
       localStorage.setItem("ema_entries", JSON.stringify(all));
 
       status.textContent = "Сохранено в базу за " + today + ": усталость " + entry.fatigue + "/10, продуктивность " + entry.productivity + "/10.";
@@ -578,16 +636,46 @@
       status.textContent = "Ошибка сохранения. Попробуйте ещё раз.";
       status.classList.add("show");
       haptic("rigid");
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Сохранить запись за сегодня";
     }
   }
 
-  const savedId = localStorage.getItem("ema_current_id");
-  if (savedId) {
-    currentId = savedId;
-    showEma();
-  } else {
-    showLogin();
+  async function restoreSession() {
+    const savedId = localStorage.getItem("ema_current_id");
+    const savedPin = localStorage.getItem("ema_current_pin");
+
+    if (!savedId || !savedPin) {
+      showLogin();
+      return;
+    }
+
+    try {
+      const res = await fetch(VERIFY_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ id: savedId, pin: savedPin })
+      });
+
+      const data = await res.json();
+
+      if (data && data.ok) {
+        currentId = savedId;
+        showEma();
+      } else {
+        logout();
+      }
+    } catch (e) {
+      showLogin();
+    }
   }
+
+  restoreSession();
 </script>
 </body>
 </html>
