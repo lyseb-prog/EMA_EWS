@@ -11,7 +11,6 @@
 <style>
   :root {
     --bg-black: #0B0B0A;
-    --bg-charcoal: #141311;
     --card-bg: rgba(22, 21, 19, 0.78);
     --beige-light: #F3EAE0;
     --beige: #D8C3A5;
@@ -23,10 +22,7 @@
     --gradient-accent: linear-gradient(135deg, #F0DFC3 0%, #C9AD83 55%, #9A7F59 100%);
   }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html, body {
     margin: 0;
@@ -34,7 +30,7 @@
     min-height: 100%;
     background-color: var(--bg-black);
     color: var(--beige-light);
-    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 
@@ -49,10 +45,7 @@
     justify-content: center;
   }
 
-  .shell {
-    width: 100%;
-    max-width: 430px;
-  }
+  .shell { width: 100%; max-width: 430px; }
 
   .eyebrow {
     display: inline-flex;
@@ -78,12 +71,10 @@
     box-shadow: 0 0 10px var(--beige-gold);
   }
 
-  .header {
-    margin-bottom: 22px;
-  }
+  .header { margin-bottom: 22px; }
 
   h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 600;
     font-size: 42px;
     line-height: 1.02;
@@ -118,13 +109,8 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   }
 
-  .field {
-    margin-bottom: 22px;
-  }
-
-  .field:last-of-type {
-    margin-bottom: 18px;
-  }
+  .field { margin-bottom: 22px; }
+  .field:last-of-type { margin-bottom: 18px; }
 
   .label-row {
     display: flex;
@@ -142,7 +128,7 @@
   }
 
   .value-pill {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: "Cormorant Garamond", serif;
     font-size: 24px;
     font-weight: 700;
     color: var(--beige-gold);
@@ -150,36 +136,34 @@
   }
 
   .value-pill small {
-    font-family: 'Manrope', sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: var(--beige-muted);
   }
 
-  input[type="text"] {
+  input[type="text"], input[type="password"] {
     width: 100%;
     padding: 15px 16px;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--border);
     border-radius: 16px;
     color: var(--beige-light);
-    font-family: 'Manrope', sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 16px;
     font-weight: 500;
     outline: none;
-    transition: border-color 0.2s, background 0.2s;
   }
 
-  input[type="text"]::placeholder {
+  input[type="text"]::placeholder, input[type="password"]::placeholder {
     color: var(--beige-dark);
   }
 
-  input[type="text"]:focus {
+  input[type="text"]:focus, input[type="password"]:focus {
     border-color: var(--border-active);
     background: rgba(216, 195, 165, 0.07);
   }
 
-  /* Кастомный ползунок */
   input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
@@ -205,11 +189,10 @@
     border-radius: 50%;
     background: var(--gradient-accent);
     border: 3px solid #12110F;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.15);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
     cursor: pointer;
   }
 
-  /* Сегментированные кнопки */
   .segmented {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -219,27 +202,24 @@
     border-radius: 16px;
     border: 1px solid var(--border);
   }
-  .segmented.two {
-  grid-template-columns: repeat(2, 1fr);
-}
+
+  .segmented.two { grid-template-columns: repeat(2, 1fr); }
 
   .seg-btn {
     border: none;
     background: transparent;
     color: var(--beige-muted);
-    font-family: 'Manrope', sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 13px;
     font-weight: 600;
     padding: 12px 6px;
     border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
 
   .seg-btn.active {
     background: var(--gradient-accent);
     color: #141210;
-    box-shadow: 0 4px 14px rgba(216, 195, 165, 0.25);
   }
 
   .follow-up {
@@ -255,16 +235,11 @@
     opacity: 1;
   }
 
-  .follow-up .segmented {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .follow-up .seg-btn {
     font-size: 12px;
     padding: 10px 4px;
   }
 
-  /* Кнопка сохранения */
   .save-btn {
     -webkit-appearance: none;
     appearance: none;
@@ -274,18 +249,13 @@
     border-radius: 18px;
     background: var(--gradient-accent);
     color: #12100E;
-    font-family: 'Manrope', sans-serif;
+    font-family: "Manrope", sans-serif;
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.02em;
     cursor: pointer;
-    box-shadow: 0 10px 26px rgba(201, 173, 131, 0.24);
-    transition: transform 0.15s ease, opacity 0.2s ease;
   }
 
-  .save-btn:active {
-    transform: scale(0.98);
-  }
+  .save-btn:active { transform: scale(0.98); }
 
   .status {
     margin-top: 14px;
@@ -295,14 +265,10 @@
     border: 1px solid var(--border-active);
     color: var(--beige-light);
     font-size: 13px;
-    line-height: 1.4;
     display: none;
   }
 
-  .status.show {
-    display: block;
-    animation: fadeIn 0.25s ease;
-  }
+  .status.show { display: block; }
 
   .footer {
     margin-top: 18px;
@@ -314,196 +280,314 @@
     padding: 0 4px;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--beige-gold);
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
   }
 </style>
 </head>
 <body>
 <div class="shell">
-  <div class="eyebrow">Workplace Pulse · Pilot</div>
 
-  <div class="header">
-    <h1>EMA<span>дневник</span></h1>
-    <p class="subtitle">Ежедневная оценка состояния в моменте. 40 секунд вечером — и вклад в систему раннего предупреждения выгорания.</p>
-  </div>
-
-  <div class="card">
-    <div class="field">
-      <div class="label-row">
-        <label for="pid">Ваш ID участника</label>
-      </div>
-      <input type="text" id="pid" placeholder="BEL-01 или MER-07" autocomplete="off">
+  <!-- ЭКРАН ВХОДА -->
+  <div id="loginScreen">
+    <div class="eyebrow">E-EWS · Workplace Pulse</div>
+    <div class="header">
+      <h1>Вход<span>участника</span></h1>
+      <p class="subtitle">Введите ID и PIN, которые вы получили при регистрации по ключу предприятия.</p>
     </div>
-
-    <div class="field">
-      <div class="label-row">
-        <label for="fatigue">Усталость за день</label>
-        <div class="value-pill"><span id="fatigueVal">5</span><small>/10</small></div>
-      </div>
-      <input type="range" id="fatigue" min="1" max="10" value="5">
-    </div>
-
-    <div class="field">
-      <div class="label-row">
-        <label for="productivity">Продуктивность</label>
-        <div class="value-pill"><span id="prodVal">5</span><small>/10</small></div>
-      </div>
-      <input type="range" id="productivity" min="1" max="10" value="5">
-    </div>
-
-    <div class="field">
-      <div class="label-row">
-        <label>Напряжение в общении?</label>
-      </div>
-      <div class="segmented" id="triggerGroup">
-        <button type="button" class="seg-btn active" data-value="no">Нет</button>
-        <button type="button" class="seg-btn" data-value="yes">Да</button>
-        <button type="button" class="seg-btn" data-value="unsure">Не уверен</button>
-      </div>
-
-      <div class="follow-up" id="followUp">
-        <div class="label-row" style="margin-top: 10px; margin-bottom: 6px;">
-          <label style="font-size: 11px;">С кем было взаимодействие?</label>
+    <div class="card">
+      <div class="field">
+        <div class="label-row">
+          <label for="loginId">ID участника</label>
         </div>
-        <div class="segmented" id="whoGroup">
-          <button type="button" class="seg-btn" data-value="boss">Руководитель</button>
-          <button type="button" class="seg-btn" data-value="colleagues">Коллеги</button>
-          <button type="button" class="seg-btn active" data-value="both">Оба</button>
+        <input type="text" id="loginId" placeholder="E-7K3M" autocomplete="off">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="loginPin">PIN</label>
+        </div>
+        <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" autocomplete="off">
+      </div>
+      <button class="save-btn" onclick="login()">Войти</button>
+      <div class="status" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ДНЕВНИКА -->
+  <div id="emaScreen" style="display:none">
+    <div class="eyebrow">Workplace Pulse · Pilot</div>
+
+    <div class="header">
+      <h1>EMA<span>дневник</span></h1>
+      <p class="subtitle">Ежедневная оценка состояния в моменте. 40 секунд вечером.</p>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <div class="label-row">
+          <label for="fatigue">Усталость за день</label>
+          <div class="value-pill"><span id="fatigueVal">5</span><small>/10</small></div>
+        </div>
+        <input type="range" id="fatigue" min="1" max="10" value="5">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="productivity">Продуктивность</label>
+          <div class="value-pill"><span id="prodVal">5</span><small>/10</small></div>
+        </div>
+        <input type="range" id="productivity" min="1" max="10" value="5">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label>Напряжение в общении?</label>
+        </div>
+        <div class="segmented" id="triggerGroup">
+          <button type="button" class="seg-btn active" data-value="no">Нет</button>
+          <button type="button" class="seg-btn" data-value="yes">Да</button>
+          <button type="button" class="seg-btn" data-value="unsure">Не уверен</button>
+        </div>
+
+        <div class="follow-up" id="followUp">
+          <div class="label-row" style="margin-top: 10px; margin-bottom: 6px;">
+            <label style="font-size: 11px;">С кем было взаимодействие?</label>
+          </div>
+          <div class="segmented" id="whoGroup">
+            <button type="button" class="seg-btn" data-value="boss">Руководитель</button>
+            <button type="button" class="seg-btn" data-value="colleagues">Коллеги</button>
+            <button type="button" class="seg-btn active" data-value="both">Оба</button>
+          </div>
         </div>
       </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label>Есть ли желание общения вечером?</label>
+        </div>
+        <div class="segmented two" id="socialWishGroup">
+          <button type="button" class="seg-btn active" data-value="no">Нет</button>
+          <button type="button" class="seg-btn" data-value="yes">Да</button>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveEntry()">Сохранить запись за сегодня</button>
+      <div class="status" id="status"></div>
     </div>
-    <div class="field">
-  <div class="label-row">
-    <label>Есть ли желание общения вечером?</label>
-  </div>
-  <div class="segmented two" id="socialWishGroup">
-    <button type="button" class="seg-btn active" data-value="no">Нет</button>
-    <button type="button" class="seg-btn" data-value="yes">Да</button>
-  </div>
-</div>
 
-    <button class="save-btn" onclick="saveEntry()">Сохранить запись за сегодня</button>
-    <div class="status" id="status"></div>
+    <div class="footer">
+      <span id="counter">Записей сохранено: 0</span>
+      <span>
+        <span id="currentUser" style="margin-right:10px;">ID: —</span>
+        <button class="link-btn" onclick="logout()">Выйти</button>
+      </span>
+    </div>
   </div>
 
-  <div class="footer">
-    <span id="counter">Записей сохранено: 0</span>
-    <span>Локальный прототип</span>
-  </div>
 </div>
 
 <script>
-  // Telegram Mini App init (если открыто из Telegram)
   if (window.Telegram && Telegram.WebApp) {
     Telegram.WebApp.ready();
     Telegram.WebApp.expand();
   }
 
-  function haptic(type = 'light') {
+  function haptic(type = "light") {
     if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) {
       Telegram.WebApp.HapticFeedback.impactOccurred(type);
     }
   }
 
-  // Обновление ползунков
-  const fatigue = document.getElementById('fatigue');
-  const productivity = document.getElementById('productivity');
-  const fatigueVal = document.getElementById('fatigueVal');
-  const prodVal = document.getElementById('prodVal');
+  const SUPABASE_URL = "https://vunvvkahhtxuaepvweon.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_r3DBVpOl51I7czLdIwUMHw_DBOKkn9L";
+  const VERIFY_URL = SUPABASE_URL + "/functions/v1/verify";
+  const SAVE_URL = SUPABASE_URL + "/functions/v1/save_ema";
+
+  let currentId = null;
+
+  const loginScreen = document.getElementById("loginScreen");
+  const emaScreen = document.getElementById("emaScreen");
+
+  function showLogin() {
+    loginScreen.style.display = "block";
+    emaScreen.style.display = "none";
+  }
+
+  function showEma() {
+    loginScreen.style.display = "none";
+    emaScreen.style.display = "block";
+    document.getElementById("currentUser").textContent = "ID: " + currentId;
+    updateCounter();
+  }
+
+  async function login() {
+    const id = document.getElementById("loginId").value.trim().toUpperCase();
+    const pin = document.getElementById("loginPin").value.trim();
+    const err = document.getElementById("loginError");
+
+    if (!id || !pin) {
+      err.textContent = "Введите ID и PIN.";
+      err.classList.add("show");
+      return;
+    }
+
+    try {
+      const res = await fetch(VERIFY_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ id: id, pin: pin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        currentId = id;
+        localStorage.setItem("ema_current_id", id);
+        err.classList.remove("show");
+        haptic("medium");
+        showEma();
+      } else {
+        err.textContent = "Неверный ID или PIN.";
+        err.classList.add("show");
+        haptic("rigid");
+      }
+    } catch (e) {
+      err.textContent = "Ошибка соединения. Попробуйте ещё раз.";
+      err.classList.add("show");
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("ema_current_id");
+    currentId = null;
+    document.getElementById("loginPin").value = "";
+    document.getElementById("loginError").classList.remove("show");
+    showLogin();
+  }
+
+  // Ползунки
+  const fatigue = document.getElementById("fatigue");
+  const productivity = document.getElementById("productivity");
+  const fatigueVal = document.getElementById("fatigueVal");
+  const prodVal = document.getElementById("prodVal");
 
   function updateSlider(el, out) {
-    const min = +el.min, max = +el.max, val = +el.value;
+    const min = +el.min;
+    const max = +el.max;
+    const val = +el.value;
     const pct = ((val - min) / (max - min)) * 100;
-    el.style.setProperty('--fill', pct + '%');
+    el.style.setProperty("--fill", pct + "%");
     out.textContent = val;
   }
 
-  fatigue.addEventListener('input', () => updateSlider(fatigue, fatigueVal));
-  productivity.addEventListener('input', () => updateSlider(productivity, prodVal));
+  fatigue.addEventListener("input", () => updateSlider(fatigue, fatigueVal));
+  productivity.addEventListener("input", () => updateSlider(productivity, prodVal));
 
   updateSlider(fatigue, fatigueVal);
   updateSlider(productivity, prodVal);
 
   // Сегментированные кнопки
-  let triggerValue = 'no';
-  let whoValue = 'both';
-  let socialWishValue = 'no';
+  let triggerValue = "no";
+  let whoValue = "both";
+  let socialWishValue = "no";
 
-  document.querySelectorAll('#triggerGroup .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#triggerGroup .seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  document.querySelectorAll("#triggerGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#triggerGroup .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       triggerValue = btn.dataset.value;
-      document.getElementById('followUp').classList.toggle('open', triggerValue === 'yes');
-      haptic('light');
+      document.getElementById("followUp").classList.toggle("open", triggerValue === "yes");
+      haptic("light");
     });
   });
 
-  document.querySelectorAll('#whoGroup .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#whoGroup .seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  document.querySelectorAll("#whoGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#whoGroup .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       whoValue = btn.dataset.value;
-      haptic('light');
+      haptic("light");
     });
   });
-  document.querySelectorAll('#socialWishGroup .seg-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#socialWishGroup .seg-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    socialWishValue = btn.dataset.value;
-    haptic('light');
+
+  document.querySelectorAll("#socialWishGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#socialWishGroup .seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      socialWishValue = btn.dataset.value;
+      haptic("light");
+    });
   });
-});
 
   function updateCounter() {
-    const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
-    document.getElementById('counter').textContent = 'Записей сохранено: ' + all.length;
+    const all = JSON.parse(localStorage.getItem("ema_entries") || "[]");
+    const mine = all.filter(e => e.id === currentId);
+    document.getElementById("counter").textContent = "Записей сохранено: " + mine.length;
   }
 
-  function saveEntry() {
-    const pid = document.getElementById('pid').value.trim().toUpperCase();
-    const status = document.getElementById('status');
-
-    if (!pid) {
-      status.textContent = 'Пожалуйста, укажите ваш ID участника (например, BEL-01).';
-      status.classList.add('show');
-      haptic('rigid');
+  async function saveEntry() {
+    if (!currentId) {
+      showLogin();
       return;
     }
 
+    const status = document.getElementById("status");
     const today = new Date().toISOString().slice(0, 10);
-    const all = JSON.parse(localStorage.getItem('ema_entries') || '[]');
 
     const entry = {
-      id: pid,
+      id: currentId,
       date: today,
       fatigue: +fatigue.value,
       productivity: +productivity.value,
       trigger: triggerValue,
-      trigger_with: triggerValue === 'yes' ? whoValue : null,social_wish: socialWishValue === 'yes',
-      submitted_at: new Date().toISOString()
+      trigger_with: triggerValue === "yes" ? whoValue : null,
+      social_wish: socialWishValue === "yes"
     };
 
-    // Обновляем сегодняшнюю запись, если уже есть, иначе добавляем
-    const idx = all.findIndex(e => e.id === pid && e.date === today);
-    if (idx >= 0) {
-      all[idx] = entry;
-      status.textContent = `Запись за ${today} обновлена: усталость ${entry.fatigue}/10, продуктивность ${entry.productivity}/10.`;
-    } else {
-      all.push(entry);
-      status.textContent = `Сохранено за ${today}: усталость ${entry.fatigue}/10, продуктивность ${entry.productivity}/10.`;
-    }
+    try {
+      const res = await fetch(SAVE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify(entry)
+      });
+      if (!res.ok) throw new Error("save failed");
 
-    localStorage.setItem('ema_entries', JSON.stringify(all));
-    status.classList.add('show');
-    updateCounter();
-    haptic('medium');
+      const all = JSON.parse(localStorage.getItem("ema_entries") || "[]");
+      const idx = all.findIndex(e => e.id === currentId && e.date === today);
+      if (idx >= 0) all[idx] = entry; else all.push(entry);
+      localStorage.setItem("ema_entries", JSON.stringify(all));
+
+      status.textContent = "Сохранено в базу за " + today + ": усталость " + entry.fatigue + "/10, продуктивность " + entry.productivity + "/10.";
+      status.classList.add("show");
+      updateCounter();
+      haptic("medium");
+    } catch (e) {
+      status.textContent = "Ошибка сохранения. Попробуйте ещё раз.";
+      status.classList.add("show");
+      haptic("rigid");
+    }
   }
 
-  updateCounter();
+  const savedId = localStorage.getItem("ema_current_id");
+  if (savedId) {
+    currentId = savedId;
+    showEma();
+  } else {
+    showLogin();
+  }
 </script>
 </body>
 </html>
