@@ -485,7 +485,7 @@ const SAVE_URL = SUPABASE_URL + "/functions/v1/save_ema";
       const res = await fetch(VERIFY_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "text/plain;charset=UTF-8",
+          "Content-Type": "text/plain;charset=UTF-8"
           
         },
         body: JSON.stringify({ id: id, pin: pin })
