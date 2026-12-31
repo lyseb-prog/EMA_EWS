@@ -485,9 +485,8 @@ const SAVE_URL = SUPABASE_URL + "/functions/v1/save_ema";
       const res = await fetch(VERIFY_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+          "Content-Type": "text/plain;charset=UTF-8",
+          
         },
         body: JSON.stringify({ id: id, pin: pin })
       });
@@ -610,9 +609,8 @@ const SAVE_URL = SUPABASE_URL + "/functions/v1/save_ema";
       const res = await fetch(SAVE_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+          "Content-Type": "text/plain;charset=UTF-8"
+          
         },
         body: JSON.stringify(entry)
       });
@@ -655,9 +653,8 @@ const SAVE_URL = SUPABASE_URL + "/functions/v1/save_ema";
       const res = await fetch(VERIFY_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+          "Content-Type": "text/plain;charset=UTF-8"
+          
         },
         body: JSON.stringify({ id: savedId, pin: savedPin })
       });
